@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القصر الفكتوري</title>
+<meta name="theme-color" content="#2E0F1A">
+<meta name="description" content="تطبيق القصر الفكتوري — منيو، طلبات، حجز سينما، وريلز">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="القصر الفكتوري">
+<style>
+:root{--b:#4A1C2B;--d:#2E0F1A;--g:#D4AF37;--c:#FBF6EE}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;background:var(--c);color:var(--d)}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;width:100%;padding:12px;border:1px solid #d9c9a8;border-radius:12px;margin:6px 0;background:#fff}
+.hdr,.hero{background:linear-gradient(var(--d),var(--b));color:#fff;text-align:center;padding:calc(20px + env(safe-area-inset-top)) 16px 20px}
+.hdr h1{margin:4px 0 0;font-size:26px}.hdr p{margin:2px 0;opacity:.75;font-size:13px}
+.en{color:var(--g);font-size:11px;letter-spacing:3px}
+.bar{width:60px;height:2px;background:var(--g);margin:8px auto 0}
+.hero{text-align:start;padding-bottom:40px}.hero h1{margin:4px 0 0;font-size:30px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.row.start{justify-content:flex-start}.row.end{justify-content:flex-end;margin-top:10px}
+.gap{gap:10px}.grow{flex:1}
+.lang{width:auto;padding:6px 10px;margin:0;background:rgba(255,255,255,.12);color:var(--g);border:1px solid rgba(212,175,55,.5);border-radius:20px}
+.lang option{color:#000}
+.muted{opacity:.7;font-size:13px}.center{text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:30px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:#F87171}.dot.on{background:#4ADE80;animation:p 1.2s infinite alternate}@keyframes p{to{opacity:.3}}
+.pad{padding:14px 16px}.up{margin-top:-24px}
+.card{background:#fff;border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.card p{margin:6px 0 0;color:#444;font-size:14px;line-height:1.7}
+.vid{padding:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#6a2338,#2E0F1A 75%);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border:2px solid var(--g)}
+.crownbox{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff}.crownbox svg{animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(212,175,55,.5))}
+.crownbox b{font-size:24px;color:#f3d27a}.crownbox span{font-size:10px;letter-spacing:4px;color:var(--g)}@keyframes float{50%{transform:translateY(-8px)}}
+.offer{background:var(--g);display:flex;align-items:center}.offer h2{margin:0;font-size:28px;color:var(--d)}.offer small,.offer p{color:var(--b)}.offer>div{flex:1}.big{font-size:46px}
+.happy{background:#15803D;color:#fff}.happy p{color:#fff}
+.install{border:1.5px dashed var(--g)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:#fff;border:0;border-radius:16px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--b);font-weight:600;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.ti{width:42px;height:42px;border-radius:50%;background:var(--b);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:18px}
+h3{margin:18px 0 6px}
+.news{border:1px solid rgba(212,175,55,.4)}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:12px 16px;border:0;font-weight:700;margin:8px 0}
+.btn.gold{background:var(--g);color:var(--d)}.btn.outline{background:transparent;border:1.5px solid var(--b);color:var(--b)}.btn.sm{padding:8px 10px;margin:0 6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}.chips.inl{padding:6px 0}
+.chip{white-space:nowrap;border:1px solid rgba(212,175,55,.6);background:#fff;border-radius:30px;padding:8px 16px;color:var(--d)}
+.chip.on{background:var(--b);color:var(--g);border-color:var(--b);font-weight:700}
+.item{display:flex;align-items:center;gap:12px}.item.sel{outline:1.5px solid var(--g)}
+.item p{font-size:12px;margin:2px 0;color:#777}
+.thumb{width:84px;height:84px;border-radius:14px;flex:none;position:relative;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;background:#fff}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.price{color:var(--b);font-weight:800}.link{background:none;border:0;color:var(--g);font-size:18px}
+.add{width:42px;height:42px;border-radius:50%;border:0;background:var(--b);color:var(--g);font-size:24px;flex:none}
+.qty{display:flex;align-items:center;gap:6px;background:var(--c);border-radius:30px}.qty button{width:36px;height:36px;border:0;background:none;color:var(--b);font-size:20px}
+.cartbar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:var(--d);color:#fff;display:flex;align-items:center;padding:10px 16px;gap:4px;z-index:5}
+.cartbar>div{flex:1}.cartbar b{color:var(--g);font-size:20px;display:block}.cartbar .btn{margin:0}.cartbar .outline{color:var(--g);border-color:var(--g)}
+.status{display:flex;align-items:center;border:1.5px solid}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;display:flex;background:#fff;border-top:1px solid #eee;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;padding:8px 0;display:flex;flex-direction:column;align-items:center;font-size:11px;color:#666;gap:2px}
+nav .ic{font-size:18px;width:52px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+nav .on{color:var(--b);font-weight:700}nav .on .ic{background:var(--b);color:var(--g)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--c);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 8px}.sheet pre{white-space:pre-wrap;font:inherit;margin:4px 0;color:var(--b)}
+.err{color:#B91C1C;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{background:var(--d);border-radius:14px;padding:12px;text-align:center}
+.stats b{display:block;color:var(--g);font-size:22px}.stats small{color:#eee}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kind{background:#fff;border:1px solid rgba(212,175,55,.6);border-radius:14px;padding:12px;color:var(--d);display:flex;flex-direction:column;align-items:center;gap:4px}
+.kind span{font-size:24px}.kind.on{background:var(--b);color:var(--g)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.slot{border:1px solid #86EFAC;background:#DCFCE7;color:#166534;border-radius:10px;padding:8px 2px;display:flex;flex-direction:column;align-items:center}
+.slot.busy{background:#E5E7EB;border-color:#D1D5DB;color:#888}
+.info{padding:4px 16px}.irow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(212,175,55,.2);text-decoration:none;color:inherit}
+.irow:last-child{border:0}.irow small{display:block;color:#888}.ii{width:40px;height:40px;border-radius:50%;background:rgba(74,28,43,.08);display:flex;align-items:center;justify-content:center}
+.stars{display:flex;justify-content:center;gap:4px}.stars button{border:0;background:none;font-size:38px;color:#ddd}.stars .on{color:var(--g)}
+.reelsmain{background:#000}
+.reels{height:calc(100vh - 64px - env(safe-area-inset-bottom));overflow-y:scroll;scroll-snap-type:y mandatory;background:#000}
+.reel{height:100%;scroll-snap-align:start;position:relative}
+.reel video{width:100%;height:100%;object-fit:cover}
+.side{position:absolute;bottom:90px;inset-inline-end:12px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff}
+.rb{width:52px;height:52px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:24px}.rb.liked{color:#EF4444}
+.rcap{position:absolute;bottom:28px;inset-inline-start:16px;inset-inline-end:90px;color:#fff;background:rgba(0,0,0,.35);padding:10px;border-radius:10px}
+#splash{position:fixed;inset:0;background:linear-gradient(#2E0F1A,#4A1C2B);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;transition:opacity .6s}
+#splash.gone{opacity:0;pointer-events:none}
+#splash .cr{font-size:72px;color:var(--g);animation:pop 1s cubic-bezier(.3,1.6,.5,1)}#splash h1{color:#fff;margin:10px 0 0;font-size:34px;animation:fade 1.2s}
+#splash .en{animation:fade 1.6s}@keyframes pop{from{transform:scale(.4);opacity:0}}@keyframes fade{from{opacity:0}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="cr">♛</div><h1>القصر الفكتوري</h1><div class="bar" style="width:140px"></div><div class="en" style="margin-top:10px">THE VICTORIAN PALACE</div></div>
+<div id="app"></div>
+<script src="strings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
